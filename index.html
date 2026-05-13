@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-[#212020]">
+    <div class="wrapper flex  justify-center items-center h-[80vh]">
+
+        <div class="grid grid-cols-1 gap-5 bg-[#181616] rounded-3xl p-10 text-white " id="card">
+            <button class="bg-blue-500 py-2 rounded-xl w-75 lg:w-100 mx-auto text-xl mb-5 cursor-pointer" id="trigger">Load Random profile</button>
+            <div class="card grid grid-cols-1 lg:grid-cols-2 w-100 gap-5 lg:w-150 " id="displayArea">
+                <!-- <div class="">
+                    <img src="${data.image}" alt="">
+                </div>
+                <div class="">
+                    <div class="">
+                        <p>${data.firstName} ${data.lastName}</p>
+                        <p>${data.company.title}</p>
+                        <p>${data.company.department}</p>
+                    </div>
+                    <div class=""></div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</body>
+<script>  
+    let arr1 = []
+    let history = []
+    const xhr = new XMLHttpRequest()
+    // const window = document.getElementById("window")
+    xhr.open("GET", "https://dummyjson.com/users")
+    xhr.send()
+    xhr.onreadystatechange = () => {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            arr1 = JSON.parse(xhr.responseText).users
+            console.log(arr1);
+            // const data = arr1.find((i, index) => {
+            //     i.id === num
+            // })
+            
+        } else {
+            console.log(`API ERROR`);
+            console.log(xhr.readyState, xhr.status);
+        }
+    }
+    
+    const refreshDisp = (history) => {
+        console.log(history[length-1]);
+        
+        const data = arr1.find((i) => {
+               return i["id"] == history[length]
+            })
+        console.log(data);
+        
+        displayArea.innerHTML = `<div class="">
+                    <img src="${data.image}" class="w-50 h-50 border rounded-full mx-auto" alt="">
+                </div>
+                <div class="">
+                    <div class="grid grid-cols-1">
+                        <p class="font-bold text-3xl">${data.firstName} ${data.lastName}</p>
+
+                        <p>Firm: ${data.company.name}</p>
+                        <p>Title: ${data.company.title} </p>
+                        <p class="mb-3">Department: ${data.company.department}</p>
+
+                        <p>Country: ${data.address.country} </p>
+                        <p>City: ${data.address.city},${data.address.stateCode} </p>
+                        <p>Email: ${data.email} </p>
+
+                        <p>Age: ${data.age} </p>
+                        <p>Gender: ${data.gender} </p>
+                        <p>Height: ${data.height} </p>
+                    </div>
+                    <div class=""></div>
+                </div>`
+        
+    }
+
+    const randGen = () => {
+        const num = Math.floor(Math.random()*30)+1
+        console.log(num);
+        history.push(num)
+        console.log(history);
+        
+        refreshDisp(history) //call display()
+    }
+
+    trigger.addEventListener("click", e=> {
+        randGen()
+    })
+
+    
+    
+
+
+</script>
+
+</html>
