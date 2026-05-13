@@ -12,8 +12,10 @@
     <div class="wrapper flex  justify-center items-center h-[80vh]">
 
         <div class="grid grid-cols-1 gap-5 bg-[#181616] rounded-3xl p-10 text-white " id="card">
-            <button class="bg-blue-500 py-2 rounded-xl w-75 lg:w-100 mx-auto text-xl mb-5 cursor-pointer" id="trigger">Load Random profile</button>
-            <div class="card grid grid-cols-1 lg:grid-cols-2 w-100 gap-5 lg:w-150 " id="displayArea">
+            
+            <div class="card grid grid-cols-1 lg:grid-cols-2 w-100 gap-5 lg:w-175 " id="displayArea">
+                <!-- <button class="lg:col-span-2 bg-fuchsia-500 py-2 rounded-xl w-75 lg:w-100 mx-auto text-xl mb-5 cursor-pointer"
+                id="trigger">Load Random profile</button> -->
                 <!-- <div class="">
                     <img src="${data.image}" alt="">
                 </div>
@@ -25,13 +27,21 @@
                     </div>
                     <div class=""></div>
                 </div> -->
+                <!-- <div class="flex justify-between">
+                    <button onclick="displayPreviousProfile()"
+                        class="cursor-pointer bg-blue-500 py-2 px-3 border border-none rounded-xl">Previous</button>
+                    <button onclick="displayNextProfile()"
+                        class="cursor-pointer bg-blue-500 py-2 px-3 border border-none rounded-xl ">Next</button>
+                </div> -->
             </div>
         </div>
     </div>
 </body>
-<script>  
+<script>
     let arr1 = []
     let history = []
+    let position
+    
     const xhr = new XMLHttpRequest()
     // const window = document.getElementById("window")
     xhr.open("GET", "https://dummyjson.com/users")
@@ -43,21 +53,64 @@
             // const data = arr1.find((i, index) => {
             //     i.id === num
             // })
-            
+            randGen()
+
         } else {
             console.log(`API ERROR`);
             console.log(xhr.readyState, xhr.status);
         }
     }
-    
-    const refreshDisp = (history) => {
-        console.log(history[length-1]);
-        
+    const randGen = () => {
+        const num = Math.floor(Math.random() * 30) + 1
+        if(history.includes(num)){
+            return randGen()
+        }
+        console.log(num);
+
+        console.log(history);
+        if (history.length == 0) {
+            position = 0
+        } else {
+            position++
+        }
+        history.push(num)
+        console.log(position);
+
+        refreshDisp(position) //call display()
+    }
+
+    const displayPreviousProfile = () => {
+        if (position == 0) {
+            alert('No more previous profiles to show')
+        } else {
+            position -= 1
+            refreshDisp(position)
+        }
+    }
+
+    const displayNextProfile = () => {
+        if(history.length == 30){
+            alert('End of data')
+            return
+        }else if (position == history.length - 1){
+            randGen()
+            console.log(position);
+        }else {
+            position += 1
+
+            console.log(position);
+        }
+
+    }
+
+    const refreshDisp = (position) => {
+        console.log(position);
+
         const data = arr1.find((i) => {
-               return i["id"] == history[length]
-            })
+            return i["id"] == history[position]
+        })
         console.log(data);
-        
+
         displayArea.innerHTML = `<div class="">
                     <img src="${data.image}" class="w-50 h-50 border rounded-full mx-auto" alt="">
                 </div>
@@ -75,28 +128,25 @@
 
                         <p>Age: ${data.age} </p>
                         <p>Gender: ${data.gender} </p>
-                        <p>Height: ${data.height} </p>
+                        <p class="mb-10">Height: ${data.height} </p>
+                        <div class="flex justify-between">
+                            <button onclick="displayPreviousProfile()"
+                            class="cursor-pointer bg-yellow-600 py-2 px-3 border border-none rounded-xl">Previous</button>
+                            <button onclick="displayNextProfile()"
+                            class="cursor-pointer bg-yellow-600 py-2 px-5 border border-none rounded-xl ">Next</button>
+                        </div>
                     </div>
-                    <div class=""></div>
+
                 </div>`
-        
+
     }
 
-    const randGen = () => {
-        const num = Math.floor(Math.random()*30)+1
-        console.log(num);
-        history.push(num)
-        console.log(history);
-        
-        refreshDisp(history) //call display()
-    }
-
-    trigger.addEventListener("click", e=> {
-        randGen()
-    })
+    // trigger.addEventListener("click", e => {
+    //     randGen()
+    // })
 
     
-    
+
 
 
 </script>
